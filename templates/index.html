@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Real-Time Face Recognition</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>🎥 Real-Time Face Recognition</h1>
+    <p class="subtitle">Smart ID System for Students, Faculty & Staff</p>
+  </header>
+
+  <main class="container">
+    <!-- Video Feed -->
+    <div class="video-container">
+      <img src="{{ url_for('video_feed') }}" id="videoFeed" alt="Video Stream">
+    </div>
+
+    <!-- Person Info -->
+    <div class="info-card">
+      <h2>👤 Person Info</h2>
+      <div id="details" class="details">
+        <p>Waiting for face...</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© {{ 2025 }} Smart Recognition System | Built with Flask & OpenCV</p>
+  </footer>
+
+  <script>
+    function fetchInfo() {
+      fetch('/get_info')
+        .then(res => res.json())
+        .then(data => {
+          let details = document.getElementById('details');
+          if (data.Name === "Unknown") {
+            details.innerHTML = "<p>No face detected...</p>";
+          } else {
+            details.innerHTML = `
+              <table>
+                <tr><th>Name</th><td>${data.Name}</td></tr>
+                <tr><th>Role</th><td>${data.Role}</td></tr>
+                <tr><th>Age</th><td>${data.Age}</td></tr>
+                <tr><th>Gender</th><td>${data.Gender}</td></tr>
+                <tr><th>Department</th><td>${data.Department}</td></tr>
+                <tr><th>Qualification</th><td>${data.Qualification}</td></tr>
+                <tr><th>Experience</th><td>${data.Experience} years</td></tr>
+                <tr><th>Email</th><td><a href="mailto:${data.Email}">${data.Email}</a></td></tr>
+              </table>
+            `;
+          }
+        });
+    }
+    setInterval(fetchInfo, 2000);
+  </script>
+</body>
+</html>
